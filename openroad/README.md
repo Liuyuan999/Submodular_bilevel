@@ -40,11 +40,7 @@ Eight seeds per configuration, 300 seconds each, Intel Xeon Gold 6330:
 recomputes the actual gamma-weighted criterion from f, g, and v. Do not plot
 the stored unweighted incumbent as the penalty.
 
-```bash
-python reproduce.py figures --benchmark openroad
-```
-
-This regenerates mean/std and median/IQR comparison PDFs for all five gammas.
+See [the root README](../README.md#regenerate-an-archived-figure) for a plotting command using the bundled audit archive.
 
 ## Reproduce
 
@@ -79,6 +75,6 @@ python -m openroad.verify --instance generated/gcd_instance.json \
   --output generated/gcd_verification.json
 ```
 
-The fetcher checks four upstream hashes. Downloaded inputs are ignored by Git.
+The fetcher checks four upstream hashes. The default fetch destination is `openroad/data/upstream/`.
 Verification compares cuts to a binary MILP and checks analytic gradients;
 the original verification record is in `data/gcd_verification.json`.

@@ -35,18 +35,12 @@ The construction establishes A1--A3 for this model. A4 is not globally verified.
 This is a macro-anchored assignment surrogate, not a physical halo or a hard
 area-balancing model.
 
-## Plot archived results
+## Archived results
 
-From the package root:
-
-```bash
-python reproduce.py figures --benchmark dreamplace
-```
-
-Four 50-second and eight 300-second comparison/ablation PDFs are regenerated
-in `dreamplace/figures/`, together with JSON summaries. Mean plots show
-mean +/- std (lower shading clipped at zero); median plots show median/IQR.
-Linear and symlog plots are separate.
+The [figures](figures/) cover the held-out 50-second comparison and the 300-second
+exploratory runs. The [results archive](results_bundle.tar.gz) contains the
+audits, summaries, and available coordinates. Mean plots show mean and standard
+deviation. Median plots show median and interquartile range.
 
 ## Rerun
 
@@ -71,17 +65,18 @@ for seeds 0--7, then `run_mms_gamma_yf.py train/audit --gamma GAMMA --seed SEED`
 for {0.05,0.1,0.5,1,5,25}. Finally run `dreamplace/plot_mms_300s_paper.py`.
 All use the initialization rule `default_rng(1000+seed)`. Unset
 `EDA_RESULTS_DIR` to plot the archive again. Full runs can produce gigabytes
-of raw labels; `generated/` is ignored by Git. Compact exports contain audit
+of raw labels in the output directory. Compact exports contain audit
 metrics and coordinates, not labels, so re-auditing requires fresh training.
 
 ## Placement preprocessing
 
 Optimization requires no DREAMPlace installation. To recreate the placement,
-obtain the official source and MMS data in `../DATA_SOURCES.md`, build
-DREAMPlace following its instructions, and run:
+use the [DREAMPlace source and MMS benchmark data](https://github.com/limbo018/DREAMPlace).
+The [export manifest](data/export_manifest.json) records the revision and data
+hash. Build DREAMPlace following its instructions, then run the commands below.
 
 For CUDA 12.5, apply `cuda12_compat.patch` to the pinned source checkout before
-building, using `git -C /path/to/DREAMPlace apply /path/to/supp_eda/dreamplace/cuda12_compat.patch`.
+building, using `git -C /path/to/DREAMPlace apply /path/to/Submodular_bilevel/dreamplace/cuda12_compat.patch`.
 This is the CUB include compatibility change used for the recorded GPU placement.
 
 ```bash

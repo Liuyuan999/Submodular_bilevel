@@ -36,9 +36,8 @@ violation. The LL bound is computed in a deferred audit excluded from training
 time. The cut-budget constraint has no structural exact-support guarantee;
 the certificate is not treated as an exact binary follower optimum.
 
-`python reproduce.py figures --benchmark ibm01` regenerates four comparison
-PDFs in `generated/ibm01_figures/`. The corresponding TSV tables are in
-`ibm/figure_summaries.tar.gz`. For custom ablations, set `RESULTS`
+The [comparison PDFs](figures/) are included. The corresponding TSV files
+are in [the figure summary archive](figure_summaries.tar.gz). For custom ablations, set `RESULTS`
 (space-separated files), `LABELS` (pipe-separated), `PLOT_RESPONSES=g,F`,
 `CENTER_STAT=mean` or `median`, and `PLOT_STEM=generated/ablation`, then run
 `ibm/constrained/scripts/plot_certified_suites.py`. Mean shading is mean +/- std;
